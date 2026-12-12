@@ -37,7 +37,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .site-header{position:sticky;top:0;z-index:20;background:rgba(11,18,14,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px;flex-wrap:wrap}
 .brand{font:600 17px var(--font-head);letter-spacing:.02em;color:var(--text)}
-.brand span{color:var(--accent)}
+.brand span{color:inherit}
 .brand:hover{text-decoration:none}
 .nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 .nav a{color:var(--muted);font:500 14px var(--font-head);letter-spacing:.02em;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
