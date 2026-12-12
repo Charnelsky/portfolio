@@ -154,3 +154,47 @@
     open(list, Math.max(0, list.indexOf(el)));
   });
 })();
+
+/* contact: copy the email address */
+(function () {
+  var btn = document.querySelector('.copy-btn');
+  if (!btn) return;
+  var status = document.querySelector('.copy-status');
+  var text = btn.getAttribute('data-copy');
+
+  function done(msg) {
+    if (status) status.textContent = msg;
+    setTimeout(function () { if (status) status.textContent = ''; }, 2200);
+  }
+
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { done('Copied'); return; }
+    var link = document.querySelector('.btn-main');
+    if (link && window.getSelection) {
+      var range = document.createRange();
+      range.selectNodeContents(link);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    done('Press Ctrl+C');
+  }
+
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+})();

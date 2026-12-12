@@ -174,6 +174,25 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .jam h3{margin:0 0 6px;font:600 20px var(--font-head)}
 .jam p{margin:0 0 10px;color:var(--text);font-size:15px}
 
+/* contact: one bordered panel */
+.contact{padding-top:48px}
+.contact-panel{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:32px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(124,255,107,.08),var(--surface) 62%)}
+.contact-intro{display:flex;gap:18px;align-items:center}
+.contact-intro h3{margin:0 0 6px;font:600 clamp(24px,3vw,32px)/1.15 var(--font-head);text-transform:uppercase}
+.contact-intro p{margin:0;max-width:44ch;color:var(--muted)}
+.contact-logo{display:block;flex:none;width:44px;height:44px;object-fit:contain}
+.contact-logo.big{width:56px;height:56px}
+.contact-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.action-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn.btn-main{background:var(--accent);border-color:var(--accent);color:#0B120E;font-weight:600}
+.btn.btn-main:hover{color:#0B120E;filter:brightness(1.08)}
+.copy-btn{background:transparent;cursor:pointer}
+.copy-status{min-width:64px;font-size:13px;color:var(--accent)}
+.btn.btn-linkedin{display:inline-flex;align-items:center;gap:10px}
+.btn-logo{display:block;width:22px;height:22px;border-radius:4px}
+@media (max-width:640px){.contact-panel{padding:22px}}
+@media (max-width:420px){.contact-intro{flex-direction:column;align-items:flex-start}}
+
 /* footer */
 .site-footer{margin-top:56px;padding:36px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
