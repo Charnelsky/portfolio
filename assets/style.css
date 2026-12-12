@@ -105,6 +105,13 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .panel li{margin:3px 0}
 .panel .more{font:500 14px var(--font-head);color:var(--accent)}
 
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.panels .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.panels .panel-logo{min-height:150px}
+.panel-logo img.app-icon{width:124px;height:124px;max-height:none;border-radius:22%;object-fit:cover}
+.media img[src*="beast-bumpers-icon"]{width:210px;max-height:none;border-radius:22%}
+.wordmark{font:600 clamp(26px,3vw,34px)/1.05 var(--font-head);text-transform:uppercase;letter-spacing:.04em;text-align:center;color:var(--text)}
+
 /* tools */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .chips li{font:400 13px var(--font-mono);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--surface)}
@@ -217,3 +224,5 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .lb-next{right:14px;top:50%;margin-top:-22px}
 html.lb-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lb.open{animation:none}}
+
+@media (max-width:900px){.panels{grid-template-columns:1fr}}
